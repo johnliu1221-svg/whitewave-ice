@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白浪冰社 · 场景起点</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f2e4;color:#0f4346;font:16px/1.6 "Microsoft YaHei UI",sans-serif}
+main{width:min(95%,1024px);margin:3vh auto}h1,p{margin:8px 0}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+strong{color:#0e766b}small{letter-spacing:2px;font:bold 13px Arial}
+section{aspect-ratio:1120/566;border-radius:14px;overflow:hidden;margin:10px auto}
+#Cocos2dGameContainer,canvas{display:block!important;width:100%!important;height:100%!important;outline:none;touch-action:manipulation}
+button{font:inherit;font-weight:700;background:#fffdf0;color:inherit;padding:6px;border:1px solid #cfceb8;border-radius:8px;flex:1;min-width:60px}
+button[aria-pressed=true]{color:#fffdee;background:#0d776d}
+@media(max-width:560px){body{font-size:14px}h1{font-size:22px}}
+</style></head>
+<body><main>
+<header><h1>白浪冰社　<small>场景起点</small></h1><strong>开局 32 贝 · 2 整冰 · 1 碎冰</strong></header>
+<section><canvas id="harbor" height="566" width="1120" tabindex="0" aria-label="白浪港场地预览"></canvas></section>
+<nav aria-label="选择预览的天气"></nav><p id="numbers"></p>
+<p>点日期或按 1 至 8 预览八种天气与行情。点厂房、鱼市和船身可以检查三个交互区域。此起点只提供场景与输入接口，需按题面完成经营与结算。</p>
+<strong id="zone" aria-live="polite">尚未点选港口。</strong></main>
+<script src="vendor/cocos2d-js-3.12.js"></script><script src="season.js"></script><script src="coast.js"></script><script src="harbor.js"></script><script src="preview.js"></script>
+</body></html>
