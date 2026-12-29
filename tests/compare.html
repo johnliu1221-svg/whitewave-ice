@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白浪冰社 · 一块冰的代价</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "Microsoft YaHei UI",sans-serif;color:#103945;background:#f6f2e4}
+main{margin:3vh auto;width:min(96%,1000px)}
+h1,h2,p{margin:0}header,.pair,.run,.choices,footer,nav,section>div{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:29px;letter-spacing:2px}header p{margin:6px 0 12px}small{font-weight:750;color:#08766c;letter-spacing:2px}
+button,select{cursor:pointer;border-radius:8px;font:inherit;font-weight:bold;color:inherit;border:1px solid #aecac0;min-height:39px;background:#fffef1;padding:6px 13px}
+button:hover,select:hover{border-color:#097466}
+.run{background:#0b4346;color:white;border-radius:16px;padding:17px 20px}.run select{color:#123d45}.run span{font-size:14px;color:#c7e7dc}
+nav{margin:12px 0;gap:6px}
+nav button{flex:1;font-size:15px;padding:7px 2px;min-width:70px}
+nav button[aria-pressed=true]{background:#08766c;color:white;border-color:#08766c}
+nav button span{display:block;font-weight:500;font-size:13px}
+#base{background:#d2e9e1;padding:12px 16px;border-radius:11px;font-size:15px}
+.pair{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;margin:12px 0;gap:14px}
+section{background:#fffdf2;border:1px solid #d5d5bd;border-radius:15px;padding:19px 21px}
+h2{font-size:18px;margin-bottom:7px}section label{font-size:13px;color:#466e68}section select{padding:5px 8px;display:block;width:100%;font-size:15px}
+section label:last-child{flex:1}
+.wheel{display:grid;grid-template-columns:65px 65px 89px 1fr;gap:9px}
+.sheet{display:block;margin-top:15px;min-height:234px}
+.sheet p{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dotted #d0d4c2;font-size:15px}
+.sheet p strong{font-family:Arial,sans-serif;font-size:17px}
+.sheet h3{margin:14px 0 4px;font-size:19px}
+.status{background:#def1df;color:#0d625b;padding:10px 13px;margin-top:9px;border-radius:9px;font-weight:800}
+.no{color:#994126;background:#fae0cd}#delta{display:block;font-size:17px}footer{padding:12px 0;border-top:2px solid #c3ccbc}footer p{font-size:14px}
+#bands{display:block;position:relative;margin:8px 0}#bands>div{display:grid;grid-template-columns:4em 1fr 4.6em;align-items:center;gap:6px;font-size:13px;line-height:1.9}
+#bands b{white-space:nowrap}#bands i{display:block;height:11px;border-radius:4px;background:#177c76}
+#bands div+div i{background:#df773f}
+@media(max-width:930px){.wheel{grid-template-columns:1fr 1fr}section{padding:13px}.run{justify-content:flex-start}.run select{font-size:14px}.run span{font-size:13px}h1{font-size:22px}}
+@media(max-width:690px){main{width:93%}.pair{grid-template-columns:1fr}.wheel{grid-template-columns:1fr 1fr;gap:6px}nav button{min-width:21%}#base,header p,footer p{font-size:13px}.sheet{min-height:0}.run{padding:12px}.run span{width:100%}#delta{font-size:15px}header button{font-size:14px}}
+</style></head>
+<body><main>
+<header><div><small>白浪冰社　/　决策复核</small><h1>一块冰的代价</h1></div><button id="fork">看最后一天</button></header>
+<p>前七天按同一路线开业。末日给渡轮供货、鱼市不卖时，制 5 块刚好续约。多制 1 块会怎样？</p>
+<div class="run"><label for="route">选择路线</label><select id="route"></select><span>按天查看，或调整「改一笔」中的计划</span></div>
+<nav id="days"></nav>
+<div id="base"></div>
+<div class="pair">
+ <section><h2>原计划</h2><div class="wheel" id="old"></div><div id="left" class="sheet"></div></section>
+ <section><h2>改一笔</h2><div class="wheel" id="new"></div><div id="right" class="sheet"></div></section>
+</div>
+<footer><b id="delta"></b><button id="align">还原改动</button></footer>
+<div id="bands"></div>
+<p>每次选择都从 32 贝、2 整冰、1 碎冰的开局开始，按该日之前的指令逐天重算。这里只比较当日收工结果。第八天同时收清两笔船款。其他日的今日船款在次日晚到账。</p>
+</main>
+<script src="../reference/season.js"></script><script src="../reference/trade.js"></script><script src="paths.js"></script><script src="compare.js"></script>
+</body></html>
