@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2df">
+<title>白浪冰社 · 八日渔港经营</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+ <div class="wordmark">
+  <svg aria-hidden="true" viewBox="0 0 60 56"><path fill="#0c766e" d="M3 19 30 3l27 16v25L30 55 3 44Z"/>
+   <g fill="none" stroke="#fff6dd" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"><path d="M15 20 30 12l15 8-15 9Z M15 20v11 M30 29v7 M45 20v10"/><path d="M8 35c6 7 12-5 21 1s15-6 23-1M12 42c6 5 11-4 17 0s12-3 19-2"/></g>
+  </svg>
+  <div><h1>白浪冰社</h1><small>WHITEWAVE ICE CO.</small></div>
+ </div>
+ <div class="season"><b id="stamp">第 1 / 8 天</b><span id="objective">八天内攒到 105 贝，供船 6 次</span></div>
+ <nav><button id="guide">玩法</button><button id="ledger">账本</button><button id="undo" disabled>退一天</button><button id="reset">重开</button></nav>
+</header>
+<div id="account" class="summary" aria-label="早间库存与经营目标">
+ <section><i class="money">贝</i><div><small>可用现金</small><strong id="cash">32</strong><span> / 105 贝</span></div></section>
+ <section><i class="debtor">收</i><div><small>今晚回款</small><strong id="due">0</strong><span> 贝</span></div></section>
+ <section><i class="whole">冰</i><div><small>开门库存</small><strong id="fresh">2</strong><span> 整冰　</span><strong id="chips">1</strong><span> 碎冰</span></div></section>
+ <section><i class="boat">航</i><div><small>渡轮供货</small><strong id="sails">0</strong><span> / 6 次</span></div></section>
+</div>
+<div class="desk">
+ <article>
+  <section class="frame" aria-label="渔港">
+   <canvas width="1120" height="566" id="harbor" tabindex="0" aria-label="点击厂房制冰，点击左侧鱼市增加销售，点击船身切换供货"></canvas>
+   <div class="weather"><b id="sky">晴湾</b><span id="loss">夜融 1 块</span></div>
+   <div class="corner">BAY 07　/　白浪港</div>
+   <div class="waterline"><span id="port">渡轮候货</span><span id="stock">蓝色整冰 · 黄色碎冰</span></div>
+  </section>
+  <section class="forecast">
+   <div class="mini"><h2>八日行情</h2><span>价格单位为贝，水温影响夜间融冰</span></div>
+   <table id="tides" aria-label="八天完整行情"></table>
+  </section>
+ </article>
+ <section class="counter" aria-label="营业计划">
+  <div class="mini head"><div><small id="ticket">DAY 01　/　DISPATCH</small><h2 id="billName">今日出货单</h2></div><button id="clear">清空计划</button></div>
+  <div class="control"><div><b>开机制冰</b><p id="unit"></p></div><div class="step">
+   <button id="makeDown" aria-label="少制一块">−</button><strong id="made">0</strong><button id="makeUp" aria-label="多制一块">＋</button>
+  </div></div>
+  <div class="control"><div><b>供应渡轮</b><p id="shipCost"></p></div><button id="ship" aria-pressed="false">不供货</button></div>
+  <div class="control"><div><b>鱼市现卖</b><p id="sale"></p></div><div class="step">
+   <button id="sellDown" aria-label="少卖一块">−</button><strong id="sold">0</strong><button id="sellUp" aria-label="多卖一块">＋</button>
+  </div></div>
+  <div class="fit"><div class="mini"><b>改装设备</b><span>每天最多一项，即装即用</span></div>
+   <div class="options"><button id="press" aria-pressed="false"><b>扩产机组 · 17</b><small>日产上限 +2</small></button><button id="liner" aria-pressed="false"><b>保温仓 · 12</b><small>少融 2，保留 2 整冰</small></button></div>
+  </div>
+  <div class="totals" id="forecast" aria-live="polite">
+    <div><span>预付 <b id="paid"></b></span><span>现卖 <b id="earn"></b></span><span>新账 <b id="debt"></b></span></div>
+    <p id="explain"></p><div id="hint"></div>
+  </div>
+  <button id="advance">结算今天 <span>→</span></button>
+ </section>
+</div>
+<footer><span>仓租每天 5 贝 · 渡轮运费 3 贝 · 碎冰仅鱼市收购</span><span>W / S 制冰　A / D 现卖　F 供船　Enter 结算　Z 撤回</span></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dTitle">
+ <aside><button id="x" aria-label="关闭">×</button><small id="dLabel"></small><h2 id="dTitle"></h2><div id="details"></div><div id="actions"></div></aside>
+</dialog>
+<script src="vendor/cocos2d-js-3.12.js"></script><script src="season.js"></script><script src="coast.js"></script>
+<script src="harbor.js"></script><script src="trade.js"></script><script src="desk.js"></script>
+</body></html>
