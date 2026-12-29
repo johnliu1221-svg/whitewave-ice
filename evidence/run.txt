@@ -1,0 +1,38 @@
+$ node tests/rules.cjs
+T01 R01 eight days and independent starts OK
+T02 R02 malformed or over-limit orders never settle OK
+T03 R02 R03 first-day example and no early credit OK
+T04 R03 R04 fixed costs, full ferry load and chips first OK
+T05 R05 insulation, degradation, expired fragments, overflow OK
+T06 R06 purchase timing, persistence, no double purchase OK
+T07 R07 rent floor and prepaid budget equality OK
+T08 R07 R08 last day pays both ships exactly once and clears stock OK
+Verified route prefixes 65
+T09 R08 R09 nine independent routes, all prefixes and conserved resources OK
+T10 R08 R09 local greedy tie rule and a one-block intervention OK
+10 groups passed
+
+$ node tests/independent.cjs
+Dominance frontier per day 1/29/34/112/60/173/194/155
+Legal 32925 rejected 126255 dominated 23541 insolvent 456 melt 12411 storage spills 380
+Max cash at 0..8 sailings 83/95/105/110/115/117/115/105/88
+Max cash with >=6 trips, neither / press / liner / both 110/111/111/115
+A best feasible path 43Fl 12-n 60Fp 04-n 62Fn 60Fn 64Fn 62Fn
+All compared plans agree on legality, settlement and following state.
+
+$ node tests/browser.cjs
+Chrome 159.0.8154.113 Playwright 1.62.1
+B1 eight starter scenes, port hit areas, focus, preview, invalid payment, resize, dialog, blur OK
+B2 keyboard fork 105 / 101 / 115, old future truncated, ledger, reset and repeated Enter OK
+B3 mouse tide won 115 6
+B3 touch basic won 110 6
+B3 mouse frozen closed 3 1
+B3 keyboard cash missed 117 5
+B3 keyboard greedy short 103 6
+B3 keyboard power won 111 6
+B3 keyboard one won 111 6
+State and ledger checks 67 offline, no page errors or external requests.
+
+$ node tests/compare.cjs
+Width 1366 paths 9 prefixes 65 plans 13650 invalid 10414 offline OK
+Width 390 paths 9 prefixes 65 plans 13650 invalid 10414 offline OK
